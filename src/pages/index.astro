@@ -1,0 +1,527 @@
+---
+import '../styles/openproblem.css';
+
+type Problem = {
+  id: string;
+  title: string;
+  source: 'Public Signal' | 'Customer Problem';
+  category: string;
+  audience: string;
+  summary: string;
+  evidence: string;
+  workaround: string;
+  solution: string;
+  markets: string;
+  difficulty: 'Baja' | 'Media' | 'Alta';
+  validation: string;
+  signals: string[];
+};
+
+const problems: Problem[] = [
+  {
+    id: 'whatsapp-crm-smb',
+    title: 'PYMES venden por WhatsApp sin CRM',
+    source: 'Public Signal',
+    category: 'SMB / Ventas',
+    audience: 'Comercios, servicios locales y emprendedores que venden por chat.',
+    summary:
+      'Los negocios cierran ventas por WhatsApp, pero pierden historial, seguimiento, pagos y oportunidades de recompra.',
+    evidence:
+      'El ecommerce y social commerce siguen creciendo en Guatemala; muchas PYMES usan redes y chat como canal principal antes de adoptar software formal.',
+    workaround: 'Notas manuales, grupos de WhatsApp, Excel, memoria del vendedor y comprobantes enviados por captura.',
+    solution:
+      'CRM ligero para ventas por chat con pipeline, recordatorios, pagos, catálogo y resumen automático de conversaciones.',
+    markets: 'Guatemala → México → Colombia → US Hispanic',
+    difficulty: 'Media',
+    validation: '¿Cuántos leads se pierden por semana? ¿Cuánto costaría recuperar seguimiento y recompra?',
+    signals: ['Frecuencia alta', 'Dolor operativo', 'AI-enabled', 'SMB wedge'],
+  },
+  {
+    id: 'smb-collections-reconciliation',
+    title: 'Cobranza y conciliación manual en PYMES',
+    source: 'Public Signal',
+    category: 'Fintech / Operaciones',
+    audience: 'Empresas pequeñas con transferencias, pagos con tarjeta, links de pago y efectivo.',
+    summary:
+      'Muchas PYMES cobran por múltiples canales, pero confirmar pagos, emitir recibos y cuadrar cuentas sigue siendo manual.',
+    evidence:
+      'El aumento de pagos digitales crea más canales, pero también más fricción para negocios que todavía operan con procesos informales.',
+    workaround: 'Capturas de transferencias, hojas de cálculo, revisión de banca en línea y mensajes de confirmación.',
+    solution:
+      'Asistente de conciliación que lea comprobantes, conecte bancos/pagos, marque facturas y genere reportes simples.',
+    markets: 'Guatemala → Centroamérica → México',
+    difficulty: 'Media',
+    validation: '¿Cuántas horas semanales se gastan conciliando? ¿Cuántos errores o pagos no identificados ocurren?',
+    signals: ['Willingness to pay', 'Recurrente', 'Fintech infra', 'Back-office pain'],
+  },
+  {
+    id: 'ecommerce-last-mile-fragmentation',
+    title: 'Ecommerce local con logística fragmentada',
+    source: 'Public Signal',
+    category: 'Logística / Ecommerce',
+    audience: 'Tiendas online, marcas locales y comercios que despachan a varios departamentos.',
+    summary:
+      'Vender online es cada vez más fácil; entregar, rastrear y resolver incidencias sigue siendo difícil y poco visible.',
+    evidence:
+      'Reportes de comercio digital proyectan crecimiento fuerte del ecommerce en Guatemala, aumentando la presión sobre fulfillment y última milla.',
+    workaround: 'Mensajeros por contacto, hojas de ruta, llamadas, WhatsApp y tracking manual.',
+    solution:
+      'Capa de coordinación logística para PYMES: cotización, despacho, tracking, incidencias y performance por proveedor.',
+    markets: 'Guatemala → El Salvador → México → Colombia',
+    difficulty: 'Alta',
+    validation: '¿Qué porcentaje de entregas falla o se retrasa? ¿Quién paga el costo del reclamo?',
+    signals: ['Market growth', 'Fragmented supply', 'Operational pain', 'Regional pattern'],
+  },
+  {
+    id: 'small-clinic-followup',
+    title: 'Clínicas pequeñas con agenda y seguimiento manual',
+    source: 'Public Signal',
+    category: 'Salud / SMB',
+    audience: 'Clínicas privadas, dentistas, terapeutas, laboratorios y médicos independientes.',
+    summary:
+      'Pacientes agendan por chat o llamada, faltan a citas, pierden seguimiento y la clínica no tiene una vista clara del paciente.',
+    evidence:
+      'La digitalización de servicios de salud en mercados emergentes avanza, pero la adopción en clínicas pequeñas suele ser desigual.',
+    workaround: 'Agenda física, Google Calendar, WhatsApp, recepcionista y recordatorios manuales.',
+    solution:
+      'Sistema simple de agenda, recordatorios, historial ligero y seguimiento post-consulta con automatización por WhatsApp.',
+    markets: 'Guatemala → México → LatAm clínicas independientes',
+    difficulty: 'Media',
+    validation: '¿Cuánto cuesta un no-show? ¿Cuántos pacientes no vuelven por falta de seguimiento?',
+    signals: ['Recurring workflow', 'Clear buyer', 'Retention lever', 'Service vertical'],
+  },
+  {
+    id: 'agro-traceability-lite',
+    title: 'Productores sin trazabilidad simple',
+    source: 'Public Signal',
+    category: 'Agro / Trazabilidad',
+    audience: 'Productores, cooperativas, exportadores pequeños y compradores con requisitos de origen/calidad.',
+    summary:
+      'Muchos productores necesitan demostrar origen, calidad, prácticas y entregas, pero el registro sigue en papel o disperso.',
+    evidence:
+      'Agricultura y manufactura ligera aparecen como sectores con potencial de desarrollo inclusivo; la trazabilidad se vuelve más importante para mercados y compradores.',
+    workaround: 'Cuadernos, fotos, hojas de Excel, llamadas y certificados guardados manualmente.',
+    solution:
+      'Trazabilidad ligera por lote/productor con QR, evidencia fotográfica, checkpoints y reportes exportables.',
+    markets: 'Guatemala → CA agrícola → compradores internacionales',
+    difficulty: 'Alta',
+    validation: '¿Qué información exige el comprador? ¿Qué dato se pierde entre productor, acopio y venta?',
+    signals: ['Export pressure', 'Field complexity', 'B2B/B2B2C', 'Trust layer'],
+  },
+  {
+    id: 'family-business-dashboards',
+    title: 'Empresas familiares sin dashboards operativos',
+    source: 'Customer Problem',
+    category: 'Operaciones / AI',
+    audience: 'Empresas familiares y medianas con ventas, inventario, finanzas y operaciones en sistemas separados.',
+    summary:
+      'Gerentes toman decisiones con reportes tardíos, WhatsApps, Excel y conocimiento tácito de operadores clave.',
+    evidence:
+      'La digitalización de PYMES suele frenarse por herramientas fragmentadas, costos de adopción y falta de capacidades internas.',
+    workaround: 'Reportes manuales, llamadas al equipo, hojas mensuales y reuniones para entender qué pasó.',
+    solution:
+      'Dashboard operativo conectado a fuentes simples, con alertas y narrativas automáticas para gerentes no técnicos.',
+    markets: 'Guatemala → LatAm family businesses',
+    difficulty: 'Media',
+    validation: '¿Qué decisión se retrasa por no tener datos? ¿Qué métrica el gerente revisaría todos los días?',
+    signals: ['High-value buyer', 'AI summaries', 'Data fragmentation', 'Services-enabled SaaS'],
+  },
+  {
+    id: 'measurable-event-activations',
+    title: 'Eventos y activaciones sin medición real',
+    source: 'Public Signal',
+    category: 'Eventos / Retail media',
+    audience: 'Marcas, agencias, venues y organizadores de eventos con activaciones presenciales.',
+    summary:
+      'Las activaciones generan atención, pero muchas marcas no capturan leads, intención, participación o aprendizaje accionable.',
+    evidence:
+      'Las marcas invierten en experiencias físicas y contenido, pero la medición de engagement presencial sigue siendo menos estructurada que en canales digitales.',
+    workaround: 'Fotos, conteos manuales, QR aislados, encuestas posteriores y reportes narrativos.',
+    solution:
+      'Capa de analytics para experiencias: check-ins, QR, participación, contenido generado, leads y reporte automático para sponsors.',
+    markets: 'Guatemala → México → LatAm events/retail media',
+    difficulty: 'Media',
+    validation: '¿Qué métrica haría que una marca repita inversión? ¿Qué dato falta en el reporte post-evento?',
+    signals: ['Sponsor ROI', 'Physical-to-digital', 'Local wedge', 'Brand budgets'],
+  },
+  {
+    id: 'tourism-experience-packaging',
+    title: 'Experiencias turísticas difíciles de vender online',
+    source: 'Public Signal',
+    category: 'Turismo / Marketplaces',
+    audience: 'Operadores turísticos, guías, hoteles boutique y experiencias locales.',
+    summary:
+      'Muchas experiencias locales son valiosas, pero no están empaquetadas con contenido, disponibilidad, pago y confianza suficientes para vender online.',
+    evidence:
+      'Guatemala tiene demanda turística y oferta experiencial, pero pequeños operadores suelen depender de referencias, WhatsApp y plataformas genéricas.',
+    workaround: 'Instagram, WhatsApp, PDFs, transferencias, llamadas y coordinación manual.',
+    solution:
+      'Herramienta para convertir experiencias en páginas vendibles con booking, pago, contenido, disponibilidad y reputación.',
+    markets: 'Guatemala → México → Perú → LatAm tourism',
+    difficulty: 'Media',
+    validation: '¿Cuántas ventas se pierden por falta de confianza o pago simple? ¿Qué canal trae mejores clientes?',
+    signals: ['Content matters', 'SMB tourism', 'Payments + trust', 'Exportable pattern'],
+  },
+  {
+    id: 'agent-ready-businesses',
+    title: 'Negocios no preparados para agentes de IA',
+    source: 'Public Signal',
+    category: 'AI Agents / Infraestructura',
+    audience: 'Empresas que venden servicios, inventario, publicidad, eventos, reservas o compras B2B.',
+    summary:
+      'Los futuros clientes usarán agentes para comprar y coordinar, pero muchos negocios no tienen catálogo, reglas, disponibilidad ni pricing estructurado.',
+    evidence:
+      'La adopción de agentes de IA apunta a interfaces donde managers delegan compras y operaciones; los proveedores deben volverse legibles para máquinas.',
+    workaround: 'PDFs, mensajes, llamadas, cotizaciones manuales y procesos que dependen de una persona comercial.',
+    solution:
+      '“Agent-ready layer”: catálogo estructurado, reglas, disponibilidad, cotizador y endpoint/API para que agentes soliciten servicios.',
+    markets: 'Guatemala → global service SMBs',
+    difficulty: 'Alta',
+    validation: '¿Qué parte de la venta podría automatizarse sin revelar business intelligence? ¿Qué datos mínimos necesita un agente?',
+    signals: ['Future-facing', 'Infrastructure play', 'B2B automation', 'High leverage'],
+  },
+  {
+    id: 'verified-technical-portfolios',
+    title: 'Talento técnico sin portafolio verificable',
+    source: 'Public Signal',
+    category: 'Talento / Educación',
+    audience: 'Estudiantes, devs junior, ingenieros, bootcamps y empresas contratando talento técnico.',
+    summary:
+      'Hay talento aprendiendo herramientas modernas, pero empresas y comunidades no siempre pueden ver prueba real de habilidades.',
+    evidence:
+      'Comunidades builder y talleres hands-on están creciendo; la siguiente capa es hacer visible qué se construyó y quién puede ejecutar.',
+    workaround: 'CVs, certificados, LinkedIn, GitHub incompleto y recomendaciones personales.',
+    solution:
+      'Portafolio verificable de proyectos con demos, commits, explicación técnica, peer review y retos del ecosistema.',
+    markets: 'Guatemala → LatAm junior talent → remote hiring',
+    difficulty: 'Media',
+    validation: '¿Qué prueba necesitaría una empresa para entrevistar a alguien? ¿Qué proyecto demuestra criterio real?',
+    signals: ['Community flywheel', 'Hiring pain', 'Proof-of-work', 'Education bridge'],
+  },
+];
+
+const categories = Array.from(new Set(problems.map((problem) => problem.category.split(' / ')[0])));
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Open Problems es una plataforma abierta para descubrir, publicar y validar problemas reales que pueden convertirse en startups. Nacido del challenge de The 502 Project."
+    />
+    <link rel="canonical" href="https://dev.instabloom.gt/openproblem" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://dev.instabloom.gt/openproblem" />
+    <meta property="og:title" content="Open Problems — Problemas reales. Oportunidades construibles." />
+    <meta
+      property="og:description"
+      content="Una plataforma abierta para descubrir, publicar y validar problemas que pueden convertirse en startups."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Open Problems — Problemas reales. Oportunidades construibles.</title>
+  </head>
+  <body>
+    <header class="op-nav">
+      <a class="op-brand" href="#top" aria-label="Open Problems home">
+        <span class="op-mark">⌁</span>
+        <span>Open Problems</span>
+      </a>
+      <nav class="op-nav__links" aria-label="Navegación principal">
+        <a href="#problems">Problemas</a>
+        <a href="#how">Cómo funciona</a>
+        <a href="#submit">Contribuir</a>
+      </nav>
+      <a class="op-nav__cta" href="#submit">Publicar problema</a>
+    </header>
+
+    <main id="top">
+      <section class="op-hero">
+        <div class="op-hero__content">
+          <div class="op-kicker">
+            <span>Nacido del challenge de The 502 Project</span>
+            <span>Open platform</span>
+            <span>Guatemala + LatAm</span>
+          </div>
+          <h1>Problemas reales. <span>Oportunidades construibles.</span></h1>
+          <p>
+            Una plataforma abierta para descubrir, publicar y validar problemas que pueden convertirse en startups.
+            Open Problems conecta empresarios con problemas reales y builders capaces de construir soluciones.
+          </p>
+          <div class="op-hero__actions">
+            <a class="op-button op-button--primary" href="#problems">Explorar problemas</a>
+            <a class="op-button op-button--secondary" href="#submit">Tengo este problema</a>
+            <a class="op-button op-button--ghost" href="#builder">Estoy construyendo</a>
+          </div>
+        </div>
+        <aside class="op-hero__panel" aria-label="Resumen de plataforma">
+          <div class="op-metric">
+            <strong>{problems.length}</strong>
+            <span>oportunidades iniciales</span>
+          </div>
+          <div class="op-pipeline">
+            <span>Señales públicas</span>
+            <span>→</span>
+            <span>Problemas reales</span>
+            <span>→</span>
+            <span>Startups + pilotos</span>
+          </div>
+          <div class="op-quote">
+            “Tengo este problema. Si alguien lo resuelve, podría ser su primer cliente.”
+          </div>
+        </aside>
+      </section>
+
+      <section class="op-section op-section--muted" id="problems">
+        <div class="op-section__head">
+          <div>
+            <p class="op-label">Problem feed</p>
+            <h2>Explora problemas startupables</h2>
+          </div>
+          <p>
+            Cada ficha combina contexto público, posible cliente, workaround actual, hipótesis de solución y mercados de expansión.
+          </p>
+        </div>
+
+        <div class="op-toolbar" aria-label="Filtros de problemas">
+          <label class="op-search">
+            <span>Buscar</span>
+            <input id="problem-search" type="search" placeholder="Buscar por industria, país o tecnología…" />
+          </label>
+          <div class="op-filters" id="problem-filters">
+            <button type="button" class="active" data-filter="all">Todos</button>
+            {categories.map((category) => <button type="button" data-filter={category}>{category}</button>)}
+          </div>
+        </div>
+
+        <div class="op-grid" id="problem-grid">
+          {
+            problems.map((problem) => (
+              <article
+                class="op-card"
+                data-category={problem.category.split(' / ')[0]}
+                data-search={`${problem.title} ${problem.category} ${problem.audience} ${problem.summary} ${problem.markets}`.toLowerCase()}
+              >
+                <div class="op-card__meta">
+                  <span class={`op-badge ${problem.source === 'Customer Problem' ? 'op-badge--green' : ''}`}>
+                    {problem.source}
+                  </span>
+                  <span class="op-badge op-badge--neutral">{problem.category}</span>
+                </div>
+                <h3>{problem.title}</h3>
+                <p>{problem.summary}</p>
+                <dl class="op-card__facts">
+                  <div>
+                    <dt>Quién lo sufre</dt>
+                    <dd>{problem.audience}</dd>
+                  </div>
+                  <div>
+                    <dt>Mercados</dt>
+                    <dd>{problem.markets}</dd>
+                  </div>
+                </dl>
+                <div class="op-card__signals">
+                  {problem.signals.slice(0, 3).map((signal) => <span>{signal}</span>)}
+                </div>
+                <div class="op-card__footer">
+                  <span class={`op-difficulty op-difficulty--${problem.difficulty.toLowerCase()}`}>{problem.difficulty}</span>
+                  <button type="button" data-open-problem={problem.id}>Ver problema</button>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="op-section" id="how">
+        <div class="op-section__head op-section__head--center">
+          <p class="op-label">Cómo funciona</p>
+          <h2>Dos motores: señales públicas + demanda real</h2>
+          <p>
+            El MVP arranca con fuentes públicas, pero la plataforma se vuelve más valiosa cuando empresarios publican dolores reales — anónimos o públicos — que builders puedan resolver.
+          </p>
+        </div>
+        <div class="op-steps">
+          <div>
+            <span>01</span>
+            <h3>Detectamos señales</h3>
+            <p>Reportes, noticias, datos sectoriales y observaciones del mercado se convierten en fichas iniciales.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h3>Empresarios publican problemas</h3>
+            <p>Sin revelar información sensible: industria, dolor, workaround, frecuencia e interés en pilotear.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h3>Builders proponen soluciones</h3>
+            <p>Startups y makers levantan la mano, conectan con problemas y validan si existe cliente piloto.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="op-section op-section--muted" id="submit">
+        <div class="op-submit-layout">
+          <div>
+            <p class="op-label">Contribuir</p>
+            <h2>Publica un problema o conecta tu solución</h2>
+            <p>
+              Para este MVP, los formularios dejan listo el flujo de intake. Puedes compartir un problema como empresario o registrar una solución que ya estás construyendo.
+            </p>
+            <div class="op-note">
+              <strong>Privacidad primero.</strong>
+              Puedes describir el problema sin revelar clientes, métricas sensibles, estrategia interna o propiedad intelectual.
+            </div>
+          </div>
+
+          <div class="op-forms">
+            <form class="op-form" data-op-form="problem">
+              <h3>Tengo este problema</h3>
+              <label>
+                Industria / tipo de empresa
+                <input name="industry" placeholder="Ej. retail, salud, agro, logística" required />
+              </label>
+              <label>
+                Problema
+                <textarea name="problem" placeholder="¿Qué te cuesta tiempo, dinero, crecimiento o riesgo?" required></textarea>
+              </label>
+              <label>
+                Visibilidad
+                <select name="visibility">
+                  <option>Público</option>
+                  <option>Anónimo</option>
+                  <option>Privado para revisión</option>
+                </select>
+              </label>
+              <button class="op-button op-button--primary" type="submit">Enviar problema</button>
+              <p class="op-form__status" aria-live="polite"></p>
+            </form>
+
+            <form class="op-form" id="builder" data-op-form="builder">
+              <h3>Estoy construyendo una solución</h3>
+              <label>
+                Proyecto / startup
+                <input name="project" placeholder="Nombre o link" required />
+              </label>
+              <label>
+                Qué problema resuelve
+                <textarea name="solution" placeholder="Describe la solución y etapa actual" required></textarea>
+              </label>
+              <label>
+                País
+                <input name="country" placeholder="Guatemala, México, Colombia…" />
+              </label>
+              <button class="op-button op-button--secondary" type="submit">Registrar solución</button>
+              <p class="op-form__status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="op-footer">
+      <div>
+        <strong>Open Problems</strong>
+        <span>Proyecto abierto nacido del ecosistema builder de Guatemala.</span>
+      </div>
+      <div>
+        <span>Nacido del challenge de The 502 Project.</span>
+        <span>Apoyado por contributors del ecosistema.</span>
+      </div>
+    </footer>
+
+    <dialog class="op-dialog" id="problem-dialog" aria-label="Detalle de problema">
+      <button class="op-dialog__close" type="button" aria-label="Cerrar">×</button>
+      <div id="problem-dialog-content"></div>
+    </dialog>
+
+    <script type="application/json" id="problems-data" set:html={JSON.stringify(problems)} />
+    <script is:inline>
+      const problems = JSON.parse(document.getElementById('problems-data').textContent);
+      const grid = document.getElementById('problem-grid');
+      const cards = Array.from(document.querySelectorAll('.op-card'));
+      const search = document.getElementById('problem-search');
+      const filters = Array.from(document.querySelectorAll('[data-filter]'));
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = search.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchesFilter = activeFilter === 'all' || card.dataset.category === activeFilter;
+          const matchesSearch = !query || card.dataset.search.includes(query);
+          const show = matchesFilter && matchesSearch;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+        grid.dataset.empty = visible === 0 ? 'true' : 'false';
+      }
+
+      filters.forEach((button) => {
+        button.addEventListener('click', () => {
+          filters.forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          activeFilter = button.dataset.filter;
+          applyFilters();
+        });
+      });
+      search.addEventListener('input', applyFilters);
+
+      const dialog = document.getElementById('problem-dialog');
+      const dialogContent = document.getElementById('problem-dialog-content');
+      const closeDialog = document.querySelector('.op-dialog__close');
+
+      document.querySelectorAll('[data-open-problem]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const problem = problems.find((item) => item.id === button.dataset.openProblem);
+          if (!problem) return;
+          dialogContent.innerHTML = `
+            <div class="op-detail">
+              <div class="op-card__meta">
+                <span class="op-badge ${problem.source === 'Customer Problem' ? 'op-badge--green' : ''}">${problem.source}</span>
+                <span class="op-badge op-badge--neutral">${problem.category}</span>
+              </div>
+              <h2>${problem.title}</h2>
+              <p class="op-detail__lead">${problem.summary}</p>
+              <div class="op-detail__grid">
+                <section><h3>Quién lo sufre</h3><p>${problem.audience}</p></section>
+                <section><h3>Evidencia</h3><p>${problem.evidence}</p></section>
+                <section><h3>Workaround actual</h3><p>${problem.workaround}</p></section>
+                <section><h3>Solución startupable</h3><p>${problem.solution}</p></section>
+                <section><h3>Mercados posibles</h3><p>${problem.markets}</p></section>
+                <section><h3>Qué validar</h3><p>${problem.validation}</p></section>
+              </div>
+              <div class="op-card__signals">${problem.signals.map((signal) => `<span>${signal}</span>`).join('')}</div>
+              <div class="op-detail__actions">
+                <a class="op-button op-button--primary" href="#submit" onclick="document.getElementById('problem-dialog').close()">Tengo este problema</a>
+                <a class="op-button op-button--secondary" href="#builder" onclick="document.getElementById('problem-dialog').close()">Estoy construyendo esto</a>
+              </div>
+            </div>
+          `;
+          dialog.showModal();
+        });
+      });
+
+      closeDialog.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+
+      document.querySelectorAll('[data-op-form]').forEach((form) => {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const data = Object.fromEntries(new FormData(form).entries());
+          const key = `open-problems-${form.dataset.opForm}-submissions`;
+          const existing = JSON.parse(localStorage.getItem(key) || '[]');
+          existing.push({ ...data, createdAt: new Date().toISOString() });
+          localStorage.setItem(key, JSON.stringify(existing));
+          const status = form.querySelector('.op-form__status');
+          status.textContent = 'Listo. Para el MVP guardamos este intake localmente; el siguiente paso es conectarlo a un formulario real.';
+          form.reset();
+        });
+      });
+    </script>
+  </body>
+</html>

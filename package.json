@@ -1,0 +1,17 @@
+{
+  "name": "open-problems",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Open Problems — an open platform to discover, publish, and validate startup-worthy problems.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^6.4.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
